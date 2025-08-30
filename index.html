@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Le Panier Cessonnais – AMAP</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Inter:wght@300;500&display=swap');
+
+    :root {
+      --accent: #f4a261;
+      --dark: #264653;
+      --light: #fafafa;
+      --green: #2a9d8f;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--light);
+      color: var(--dark);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    header {
+      position: fixed;
+      width: 100%;
+      top: 0; left: 0;
+      padding: 1.5rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(250,250,250,0.6);
+      backdrop-filter: blur(10px);
+      z-index: 100;
+      transition: background 0.3s;
+    }
+    header h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      color: var(--dark);
+    }
+    nav a {
+      margin-left: 2rem;
+      text-decoration: none;
+      color: var(--dark);
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+    nav a:hover { color: var(--accent); }
+
+    /* Hero */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 2rem;
+      background: linear-gradient(to bottom right, #fdfdfd, #f4f4f4);
+    }
+    .hero h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.5rem, 6vw, 4rem);
+      margin-bottom: 1rem;
+      opacity: 0; transform: translateY(40px);
+      transition: all 1s cubic-bezier(.25,.8,.25,1);
+    }
+    .hero p {
+      font-size: 1.2rem;
+      max-width: 700px;
+      margin-bottom: 2rem;
+      opacity: 0; transform: translateY(40px);
+      transition: all 1.2s cubic-bezier(.25,.8,.25,1);
+    }
+    .hero a {
+      background: var(--green);
+      color: white;
+      padding: 1rem 2rem;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: background 0.3s, transform 0.3s;
+      opacity: 0; transform: translateY(40px);
+      transition: all 1.4s cubic-bezier(.25,.8,.25,1);
+    }
+    .hero a:hover { background: var(--accent); transform: scale(1.05); }
+
+    /* Sections */
+    section {
+      padding: 6rem 2rem;
+      max-width: 1100px;
+      margin: auto;
+      opacity: 0; transform: translateY(50px);
+      transition: all 1s ease-out;
+    }
+    section h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.2rem;
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+
+    /* Grid Cards */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 2rem;
+    }
+    .card {
+      background: white;
+      border-radius: 1rem;
+      overflow: hidden;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.05);
+      text-align: center;
+      transition: transform .4s, box-shadow .4s;
+    }
+    .card:hover { transform: translateY(-6px) scale(1.02); box-shadow: 0 12px 24px rgba(0,0,0,0.08); }
+    .card img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+    }
+    .card h3 {
+      margin: 1rem;
+      font-size: 1.2rem;
+    }
+
+    /* Contact */
+    form {
+      max-width: 600px;
+      margin: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+    input, textarea {
+      padding: 1rem;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      font-size: 1rem;
+      transition: border 0.3s, box-shadow 0.3s;
+    }
+    input:focus, textarea:focus {
+      border-color: var(--green);
+      box-shadow: 0 0 0 3px rgba(42,157,143,0.2);
+      outline: none;
+    }
+    button {
+      background: var(--accent);
+      border: none;
+      padding: 1rem;
+      border-radius: 8px;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background .3s, transform .3s;
+    }
+    button:hover { background: var(--green); transform: scale(1.05); }
+
+    footer {
+      text-align: center;
+      padding: 2rem;
+      font-size: .9rem;
+      color: #666;
+    }
+
+    /* Animation visible */
+    .visible {
+      opacity: 1 !important;
+      transform: translateY(0) !important;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Le Panier Cessonnais</h1>
+    <nav>
+      <a href="#amap">L’AMAP</a>
+      <a href="#produits">Produits</a>
+      <a href="#producteurs">Producteurs</a>
+      <a href="#tarifs">Tarifs</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <h2>Manger sain. Soutenir nos producteurs.</h2>
+    <p>Un panier local, bio et solidaire, chaque semaine à Cesson.</p>
+    <a href="#amap">Découvrir</a>
+  </section>
+
+  <section id="amap">
+    <h2>Notre AMAP</h2>
+    <p style="text-align:center; max-width:800px; margin:auto;">
+      L’AMAP « Le Panier Cessonnais » c’est l’engagement de manger sainement,
+      tout en garantissant un revenu stable aux producteurs. Nos valeurs : solidarité,
+      écologie et lien humain.
+    </p>
+  </section>
+
+  <section id="produits">
+    <h2>Produits</h2>
+    <div class="grid">
+      <div class="card">
+        <img src="/images/produits_legumes.jpg" alt="Légumes de saison">
+        <h3>Légumes</h3>
+      </div>
+      <div class="card">
+        <img src="/images/produits_fruits.jpg" alt="Fruits bio">
+        <h3>Fruits</h3>
+      </div>
+      <div class="card">
+        <img src="/images/produits_pain.jpg" alt="Pain artisanal">
+        <h3>Pain</h3>
+      </div>
+    </div>
+  </section>
+
+  <section id="producteurs">
+    <h2>Nos producteurs</h2>
+    <div class="grid">
+      <div class="card">
+        <img src="/images/producteur1.jpg" alt="Producteur 1">
+        <h3>Jean Dupont</h3>
+      </div>
+      <div class="card">
+        <img src="/images/producteur2.jpg" alt="Producteur 2">
+        <h3>Claire Martin</h3>
+      </div>
+    </div>
+  </section>
+
+  <section id="tarifs">
+    <h2>Tarifs & Formules</h2>
+    <p style="text-align:center; max-width:700px; margin:auto;">
+      Différentes formules sont proposées selon les saisons et les produits :
+      panier hebdomadaire, bi-hebdomadaire ou découverte. Contactez-nous pour
+      connaître les tarifs actualisés.
+    </p>
+  </section>
+
+  <section id="contact">
+    <h2>Contact</h2>
+    <form>
+      <input type="text" placeholder="Votre nom" required>
+      <input type="email" placeholder="Votre email" required>
+      <textarea rows="5" placeholder="Votre message"></textarea>
+      <button type="submit">Envoyer</button>
+    </form>
+  </section>
+
+  <footer>
+    © 2025 Le Panier Cessonnais – Tous droits réservés
+  </footer>
+
+  <script>
+    // Observer pour déclencher les animations au scroll
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if(entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.2 });
+
+    document.querySelectorAll('section, .hero h2, .hero p, .hero a').forEach(el => {
+      observer.observe(el);
+    });
+  </script>
+</body>
+</html>
